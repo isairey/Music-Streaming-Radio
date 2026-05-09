@@ -1,26 +1,366 @@
-# Xamarin.Forms Music Streaming Time Based Custom Metadata With .NET 2.0 Support
-Xamarin Forms Music Streaming Online Radio Station App with Custom Metadata and Background Music Playback. Support SHOUTCast and IceCast and custom time based dynamic metadata and album art.
+<div align="center">
 
-## Background...
-After Creating my online radio I thought about creating beautiful Cross platfomr native app using Xamarin.Forms with some basic features like playing and stopping and updating time based metadata that reads from the server and I thought to myself this should be easy but In fact It was not. not only there is no out of the box media player support in Xamarin.Forms but also even inside each platform in my case iOS and Android there are so many implementation for mediaplayer specially in android There is a lot of ways to implement background audio for instance and documentation is very confusing to say the least. There is no straight forward guide in neither iOS or android documentation for displaying background audio information and changing metadata for example.
+<img width="150" src="https://github.com/isairey.png" />
 
-## Media Manager Plugin 
-There is a very nice cross [platform plugin](https://github.com/martijn00/XamarinMediaManager) for Xamarin.Forms by [Martijn van Dijk](https://github.com/martijn00) which is very easy to use and has a great compatibility and features. but there were several problems with it that I couldn't use it
-1. It doesn't support .NET Standard 2.0 yet though it is been worked on for future release
-2. It lacks certain customizations specially around Lockscreen remote media player on iOS (disabling previous/next track for example track control and instead displaying Live icon and even displaying album art was not possible)
-3. It could not handle network interruptions the way I wanted to
-4. Pause On remote screen was causing me issues sometime because I was playing livestream, pause and play were resulting into the stream failing to resume properly. Instead I wanted Pause action to perform stop and play will resume from the current live rasio instead of resuming the stream from memory.
+# 📻 Xamarin Music Streaming Radio
 
-## My Code
-Eventhough, Media Manager plugin is very nice and works wonderful for many scenarios, I quickly realized It was not made for me and I challenged myself into creating a custom native implementation that suits my needs. I created an Interface in my .NET Standard 2.0 class library and used dependency Injection service to implement them seperately for iOS and Android.
+### Aplicación de radio online con Xamarin.Forms 🚀
 
-Here are few keypoint to help you navigate the code:
-- I created a simple Inteface called IAudioPlayer in Standard class library which I have implemented in iOS and Android
-- Background audio playmode is enabled and its done using AVPlayer in iOS and Background Service in Android
-- Custom Time based Metadata information is retrieved from URL and saved into a custom model (LiveInfo) and a timer is used to update both app and background audio metadata information regularly. I currently use Radio.Co for my online radio but It can be modified to use SHOUTcast or any ICEcast or similar radio streaming services.
+<p align="center">
+  Xamarin Music Streaming Radio es una aplicación multiplataforma desarrollada con <b>Xamarin.Forms</b>, enfocada en reproducción de radio online, metadata dinámica y audio en segundo plano.
+</p>
 
-## Future Enhancement
-- Retrieving live metadata information could be changed from constant pulling data to observable pattern for better result and performance. I just didn't have time to pursue that
-- In android, I didn't need to support older devices but I could use AppCompat library to support back to V7 or V4 
-- Some android classes I used are going to be obsolete in future version which could be refreshed
-- Better method to identify player Buffering or perhaps even better implementation of player status code similar to Media Manager Plugin
+<p align="center">
+  <img src="https://img.shields.io/badge/Xamarin.Forms-CrossPlatform-3498DB?style=for-the-badge&logo=xamarin">
+  <img src="https://img.shields.io/badge/.NET%20Standard-2.0-purple?style=for-the-badge&logo=dotnet">
+  <img src="https://img.shields.io/badge/Android-Supported-success?style=for-the-badge&logo=android">
+  <img src="https://img.shields.io/badge/iOS-Supported-black?style=for-the-badge&logo=apple">
+  <img src="https://img.shields.io/badge/Open%20Source-Yes-brightgreen?style=for-the-badge">
+</p>
+
+<p align="center">
+  <a href="#-preview">Preview</a> •
+  <a href="#-características">Características</a> •
+  <a href="#-tecnologías-utilizadas">Tecnologías</a> •
+  <a href="#-instalación">Instalación</a> •
+  <a href="#-roadmap">Roadmap</a>
+</p>
+
+</div>
+
+---
+
+# 🌊 Acerca del Proyecto
+
+**Xamarin Music Streaming Radio** es una aplicación de streaming enfocada en estaciones de radio online con soporte para:
+
+- 📻 SHOUTCast
+- 🌐 IceCast
+- 🎵 Metadata dinámica
+- 🔄 Actualización en tiempo real
+- 🎧 Reproducción en segundo plano
+
+El proyecto fue desarrollado utilizando Xamarin.Forms y .NET Standard 2.0 para crear una experiencia nativa multiplataforma tanto en Android como en iOS.
+
+La aplicación implementa soluciones personalizadas de reproducción multimedia utilizando APIs nativas:
+
+- 🍎 AVPlayer en iOS
+- 🤖 Background Services en Android
+
+---
+
+# 📸 Preview
+
+<div align="center">
+
+<img src="screenshot.png" width="1000"/>
+
+</div>
+
+---
+
+# ✨ Características
+
+# 📻 Streaming de Radio Online
+
+- 🌐 Streaming en tiempo real
+- 📡 Compatibilidad SHOUTCast
+- 📡 Compatibilidad IceCast
+- 🎵 Reproducción continua
+- 🔊 Audio optimizado
+
+---
+
+# 🎧 Reproducción Multimedia
+
+- ▶️ Play / Stop
+- ⏯️ Controles multimedia
+- 🎚️ Gestión de audio en segundo plano
+- 🔄 Reconexión automática
+- 📶 Manejo de interrupciones de red
+
+---
+
+# 📝 Metadata Dinámica
+
+- 🎼 Metadata basada en tiempo
+- 🖼️ Actualización dinámica de album art
+- 📻 Información en tiempo real
+- 🔄 Refresh automático
+- 📡 Sincronización con servidor
+
+---
+
+# 📱 Experiencia Nativa
+
+- 🍎 Integración con AVPlayer
+- 🤖 Android Background Service
+- 🔒 LockScreen Media Controls
+- 🎧 Media Session Support
+- ⚡ Optimización multiplataforma
+
+---
+
+# 🚀 Arquitectura Personalizada
+
+- 🧩 Dependency Injection
+- 📦 Interfaces compartidas
+- 🎵 IAudioPlayer abstraction
+- 🔥 Native Implementations
+- ⚡ Código modular
+
+---
+
+# 🎥 Demo
+
+<div align="center">
+
+https://user-images.githubusercontent.com/demo/xamarin-radio-demo.mp4
+
+</div>
+
+---
+
+# 🛠️ Tecnologías Utilizadas
+
+## 📱 Desarrollo Mobile
+
+<p>
+  <img src="https://skillicons.dev/icons?i=cs,visualstudio,dotnet" />
+</p>
+
+- Xamarin.Forms
+- C#
+- .NET Standard 2.0
+- Visual Studio
+
+---
+
+## 🎵 Multimedia
+
+- AVPlayer (iOS)
+- Android Media Services
+- SHOUTCast
+- IceCast
+- Background Audio APIs
+
+---
+
+## ⚙️ Arquitectura
+
+- Dependency Injection
+- Interface Abstraction
+- Native Platform Services
+- Cross Platform Shared Logic
+
+---
+
+## 🎨 UI & UX
+
+- Native UI
+- LockScreen Controls
+- Background Playback
+- Dynamic Metadata Display
+
+---
+
+## 🧰 Herramientas
+
+<p>
+  <img src="https://skillicons.dev/icons?i=git,github,visualstudio" />
+</p>
+
+- Git & GitHub
+- Visual Studio
+- Xamarin SDK
+
+---
+
+# 📂 Estructura del Proyecto
+
+```bash
+XamarinMusicStreaming/
+│
+├── Core/
+│   ├── Interfaces/          # IAudioPlayer
+│   ├── Models/              # LiveInfo y modelos
+│   ├── Services/            # Servicios compartidos
+│   └── Utils/               # Utilidades
+│
+├── Android/                 # Implementación Android
+├── iOS/                     # Implementación iOS
+├── Assets/                  # Recursos gráficos
+└── README.md
+```
+
+---
+
+# ⚡ Instalación
+
+## 1️⃣ Clonar el repositorio
+
+```bash
+git clone https://github.com/isairey/XamarinMusicStreaming.git
+cd XamarinMusicStreaming
+```
+
+---
+
+# 🔥 Requisitos
+
+- Visual Studio 2022
+- Xamarin SDK
+- .NET Standard 2.0
+- Android SDK
+- Xcode (macOS para iOS)
+
+---
+
+# ▶️ Ejecutar Android
+
+Seleccionar:
+
+```bash
+Android Project
+```
+
+Y ejecutar desde Visual Studio.
+
+---
+
+# 🍎 Ejecutar iOS
+
+Seleccionar:
+
+```bash
+iOS Project
+```
+
+O ejecutar desde Xcode/macOS.
+
+---
+
+# 🚀 Funcionalidades Completadas
+
+## ✅ Implementado
+
+- 📻 Streaming online
+- 🎵 Background audio
+- 📝 Dynamic metadata
+- 🖼️ Album art dinámico
+- 🔄 Metadata en tiempo real
+- 🔒 LockScreen controls
+- ⚡ Reproducción nativa
+- 🌐 Compatibilidad SHOUTCast / IceCast
+
+---
+
+# 📊 Roadmap
+
+## 🚧 Próximamente
+
+- 🔥 Observable metadata updates
+- 📱 Compatibilidad Android legacy
+- ⚡ Mejor manejo de buffering
+- 🎶 Ecualizador multimedia
+- ☁️ Caché inteligente
+- ❤️ Favoritos y playlists
+- 🎧 Android Auto support
+
+---
+
+# 💡 Arquitectura del Proyecto
+
+## 🎵 IAudioPlayer Interface
+
+La aplicación utiliza una interfaz compartida:
+
+```csharp
+IAudioPlayer
+```
+
+Implementada de forma nativa para:
+
+- 🍎 iOS
+- 🤖 Android
+
+Esto permite mantener:
+
+- 📦 Código compartido
+- ⚡ Lógica centralizada
+- 🎧 Reproducción nativa optimizada
+
+---
+
+# 🤝 Contribuciones
+
+Las contribuciones son bienvenidas ❤️
+
+## Pasos para contribuir
+
+1. Haz Fork del proyecto
+2. Crea una rama
+
+```bash
+git checkout -b feature/nueva-funcion
+```
+
+3. Realiza tus cambios
+4. Haz commit
+
+```bash
+git commit -m "✨ Nueva funcionalidad"
+```
+
+5. Haz push
+
+```bash
+git push origin feature/nueva-funcion
+```
+
+6. Abre un Pull Request 🚀
+
+---
+
+# 👨‍💻 Autor
+
+<div align="center">
+
+<img src="https://github.com/isairey.png" width="120" style="border-radius:50%" />
+
+## Isai Reyes
+
+Desarrollador Full Stack apasionado por aplicaciones multimedia, streaming y desarrollo multiplataforma.
+
+</div>
+
+---
+
+# 🌟 Apoya el Proyecto
+
+Si te gusta Xamarin Music Streaming Radio:
+
+⭐ Dale una estrella al repositorio  
+🍴 Haz Fork del proyecto  
+📢 Compártelo con otros desarrolladores
+
+---
+
+# 📜 Licencia
+
+Este proyecto está bajo la licencia **MIT**.
+
+---
+
+# ⚠️ Disclaimer
+
+> Este proyecto fue desarrollado con fines educativos y multimedia.
+> El contenido transmitido pertenece a sus respectivos propietarios.
+
+---
+
+<div align="center">
+
+### 📻 Xamarin Music Streaming Radio — Streaming multiplataforma moderno.
+
+</div>
