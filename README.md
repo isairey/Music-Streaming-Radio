@@ -109,15 +109,7 @@ La aplicación implementa soluciones personalizadas de reproducción multimedia 
 - 🔥 Native Implementations
 - ⚡ Código modular
 
----
 
-# 🎥 Demo
-
-<div align="center">
-
-https://user-images.githubusercontent.com/demo/xamarin-radio-demo.mp4
-
-</div>
 
 ---
 
@@ -200,8 +192,8 @@ XamarinMusicStreaming/
 ## 1️⃣ Clonar el repositorio
 
 ```bash
-git clone https://github.com/isairey/XamarinMusicStreaming.git
-cd XamarinMusicStreaming
+git clone https://github.com/isairey/Music-Streaming-Radio.git
+cd Music-Streaming-Radio
 ```
 
 ---
